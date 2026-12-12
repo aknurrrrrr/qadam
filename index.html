@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qadam — ИИ-портал студента</title>
+<meta name="description" content="Qadam — учебный ИИ-портал для студентов Казахстана: ИИ-помощник, тренер к сессии, GPA, навигатор первокурсника, потерянные вещи.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👣</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<aside class="sidebar">
+  <a class="brand" href="#/home"><span class="brand-mark">Q</span><span><b>Qadam</b><small data-i18n="tagline">ИИ-портал студента</small></span></a>
+  <nav class="nav" id="nav"></nav>
+  <a class="tg-link" href="https://t.me/QadamCampusKazGASA_bot" target="_blank" rel="noopener">✈️ <span data-i18n="tg">Бот в Telegram</span></a>
+</aside>
+
+<header class="topbar">
+  <a class="brand brand-mobile" href="#/home"><span class="brand-mark">Q</span><b>Qadam</b></a>
+  <div class="topbar-stats">
+    <span class="pill" id="pill-streak" title="Серия дней">🔥 <b>0</b></span>
+    <span class="pill" id="pill-steps" title="Шаги">👣 <b>0</b></span>
+  </div>
+  <button class="lang-btn" id="lang-btn" aria-label="Язык">ҚАЗ</button>
+  <a class="avatar-btn" href="#/profile" id="avatar-btn" aria-label="Профиль">🦊</a>
+</header>
+
+<main id="app" class="app" tabindex="-1"></main>
+
+<nav class="tabbar" id="tabbar"></nav>
+<div class="toasts" id="toasts"></div>
+<div class="modal-wrap" id="modal" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
