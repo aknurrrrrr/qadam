@@ -794,11 +794,22 @@ def build_app() -> web.Application:
 
     r.add_get("/health", health)
 
+    def site_file(name: str) -> Path:
+        # файлы сайта лежат в папке site/ (или в корне проекта — так их загрузили на GitHub)
+        p = SITE / name
+        return p if p.exists() else B.BASE / name
+
     async def index(request):
-        return web.FileResponse(SITE / "index.html")
+        return web.FileResponse(site_file("index.html"))
+
+    def static(name):
+        async def handler(request):
+            return web.FileResponse(site_file(name))
+        return handler
 
     r.add_get("/", index)
-    r.add_static("/static", SITE)
+    for fname in ("app.css", "app.js"):  # отдаём только эти файлы, а не всю папку
+        r.add_get(f"/static/{fname}", static(fname))
     return app
 
 
