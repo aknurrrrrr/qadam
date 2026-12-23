@@ -1,0 +1,96 @@
+/* ===== Qadam: стиль «Дорога через степь» ===== */
+[data-theme="road"] {
+  --bg: #dcf0ef; --bg2: #eef7f4; --card: #fffefa; --card2: #eef6f3; --text: #12343b; --muted: #4a686c;
+  --line: #cbdeda; --accent: #0b726e; --accent2: #0b726e; --on-accent: #fff; --shadow: 0 6px 18px -12px rgba(18, 52, 59, .35);
+  --gold: #f3b93c; --ox: #8f2d2a;
+}
+:root { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%238f2d2a'/%3E%3Cg fill='none' stroke='%23f3c75a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 23V12M24 13C24 3 10 2 10 10c0 6 8 6 8 1M24 13C24 3 38 2 38 10c0 6-8 6-8 1' /%3E%3Cpath d='M0 1l6 6-6 6M48 1l-6 6 6 6M0 17l5 4-5 4M48 17l-5 4 5 4'/%3E%3C/g%3E%3C/svg%3E"); }
+h1, h2, .brand b, .lv-bigcode, .road .tt { font-family: Philosopher, Manrope, Georgia, serif; letter-spacing: 0; }
+h1 { font-size: 2.2rem; } h2 { font-size: 1.5rem; }
+.orn { height: 24px; background: var(--orn) center / 48px 24px repeat-x; }
+
+/* --- главная: картина --- */
+.road { --s1: #8fd3dc; --s2: #d9f0ea; --ink: #0f3239; --sun: #f6bd3a; --m1: #86bcc4; --m2: #559fa9; --sn: #fff; --h1: #efc877; --h2: #e4b252; --h3: #cf9636; --way: #fff3d3; --edge: #b87a26; --cl: #fff; --ct: #4a8791; --win: #d9f0ea;
+  position: relative; overflow: hidden; border-radius: 22px; color: var(--ink); background: linear-gradient(var(--s1), var(--s2) 62%); }
+.road[data-t="dawn"] { --s1: #f4b7a0; --s2: #fde9c9; --ink: #42202a; --sun: #ff9d5c; --m1: #c79aa8; --m2: #93718f; --sn: #fff0e6; --h1: #ecbd84; --h2: #d99f62; --h3: #b97b45; --edge: #96592a; --cl: #fff3e8; --ct: #7f6284; --win: #ffe3a0; }
+.road[data-t="dusk"] { --s1: #f08a5d; --s2: #fbd08a; --ink: #3b1420; --sun: #ffe08a; --m1: #b8637a; --m2: #7d4468; --sn: #ffe3cf; --h1: #d98f4e; --h2: #bd7038; --h3: #94502a; --way: #ffe6b8; --edge: #6d3418; --cl: #ffd2ac; --ct: #5d3357; --win: #ffd76a; }
+.road[data-t="night"] { --s1: #0d1b3f; --s2: #2c4379; --ink: #f2f5ff; --sun: #ffeab8; --m1: #35508a; --m2: #263c70; --sn: #d5e2ff; --h1: #3b4a63; --h2: #2e3c55; --h3: #212c43; --way: #a99b80; --edge: #171f33; --cl: #40568c; --ct: #17244a; --win: #ffc95a; }
+.app > .road { margin-top: 0; }
+.road-head { position: relative; z-index: 2; padding: 34px 36px 0; max-width: 620px; }
+.road-head h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.05; margin-bottom: 10px; overflow-wrap: anywhere; }
+.road-head p { font-size: 1.1rem; font-weight: 600; max-width: 460px; }
+.road-head .btn { background: var(--ox, #8f2d2a); color: #fff; box-shadow: none; }
+.road-head .btn.ghost { background: rgba(255, 255, 255, .62); color: #12343b; border-color: transparent; }
+.road-lvl { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 16px; font-size: .9rem; }
+.road-lvl .bar { width: 130px; margin: 0; background: rgba(255, 255, 255, .5); } .road-lvl .bar > i { background: var(--ox, #8f2d2a); }
+.road[data-t="night"] .road-lvl .bar > i, .road[data-t="dusk"] .road-lvl .bar > i { background: #ffd76a; }
+.road-svg { display: block; width: 100%; height: auto; margin-top: -15%; }
+.road.tall .road-head { padding: 22px 20px 0; } .road.tall .road-svg { margin-top: -30px; }
+.road .m1 { fill: var(--m1); } .road .m2 { fill: var(--m2); } .road .snow { fill: var(--sn); }
+.road .far { opacity: .75; } .road .h1 { fill: var(--h1); } .road .h2 { fill: var(--h2); } .road .h3 { fill: var(--h3); }
+.road .shade { fill: #000; opacity: .13; } .road .wool { fill: #fff8ea; } .road .door { fill: #0b726e; }
+.road[data-t="night"] .door, .road[data-t="dusk"] .door { fill: #ffc95a; } .road[data-t="night"] .wool { fill: #aab4cc; }
+.road .city { fill: var(--ct); } .road .city .gold { fill: var(--sun); } .road .city .win { fill: var(--win); }
+.road .cloud { fill: var(--cl); opacity: .85; animation: drift 46s ease-in-out infinite alternate; } .road .cloud.b { animation-duration: 64s; } .road .cloud.c { animation-duration: 80s; }
+@keyframes drift { to { transform: translateX(90px); } }
+.road .sun { fill: var(--sun); } .road .rays { animation: spin 120s linear infinite; } .road .moon, .road .stars { display: none; }
+.road[data-t="night"] .sun { display: none; } .road[data-t="night"] .moon, .road[data-t="night"] .stars { display: inline; fill: var(--sun); }
+.road .stars circle { animation: tw 3.5s infinite; } @keyframes tw { 50% { opacity: .25; } }
+.road .eagle { fill: var(--ct); animation: soar 26s ease-in-out infinite alternate; } @keyframes soar { 50% { transform: translate(-70px, -22px); } to { transform: translate(60px, 12px); } }
+.road .grass { fill: none; stroke: var(--edge); stroke-width: 2.6; stroke-linecap: round; opacity: .7; }
+.way, .way-edge, .way-dash, .way-done { fill: none; stroke-linecap: round; }
+.way-edge { stroke: var(--edge); stroke-width: 34; opacity: .5; } .way { stroke: var(--way); stroke-width: 27; }
+.way-dash { stroke: var(--edge); stroke-width: 3; stroke-dasharray: 2 15; opacity: .7; } .way-done { stroke: #8f2d2a; stroke-width: 5; }
+.stop { cursor: pointer; } .stop .hop { transition: transform .18s; } .stop:hover .hop, .stop:focus-visible .hop { transform: translateY(-6px); } .stop:focus { outline: none; } .stop:focus-visible .felt { stroke: #12343b; stroke-width: 4; }
+.stop .felt { fill: #fffaf0; } .stop .stitch { fill: #cfe5e2; stroke: #0b726e; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.stop.done .stitch { fill: #f3b93c; stroke: #8a5a10; } .stop.now .felt { fill: #8f2d2a; } .stop.now .stitch { fill: #f3c75a; stroke: #8f2d2a; }
+.stop .ic { font-size: 25px; text-anchor: middle; } .stop .ok { fill: #1d7a45; } .stop .tick { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.stop .pulse { fill: #8f2d2a; opacity: .35; animation: pulse 2s ease-out infinite; } @keyframes pulse { to { transform: scale(1.7); opacity: 0; } }
+.stop .board { fill: #fffaf0; } .stop.now .board { fill: #8f2d2a; } .stop text { fill: #12343b; } .stop .tt { font-size: 20px; font-weight: 700; text-anchor: middle; } .stop .ss { font-size: 13px; font-weight: 600; text-anchor: middle; fill: #4a686c; }
+.stop.now .tt { fill: #fff; } .stop.now .ss { fill: #fbdca0; }
+.walker { pointer-events: none; } .walker.go .step { animation: trot .36s ease-in-out infinite alternate; } @keyframes trot { from { transform: rotate(-4deg); } to { transform: translateY(-7px) rotate(4deg); } }
+@media (min-width: 761px) { /* картина идёт от края до края */
+  .app:has(> .road) { max-width: 1500px; padding-top: 0; padding-left: 0; padding-right: 0; }
+  .app:has(> .road) > .road { border-radius: 0; } .app:has(> .road) > section:not(.road) { margin-left: 28px; margin-right: 28px; }
+}
+
+/* --- все разделы --- */
+[data-theme="road"] body { background: linear-gradient(180deg, var(--bg), var(--bg2) 420px) fixed; }
+[data-theme="road"] .sidebar { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='28' viewBox='0 0 24 48'%3E%3Crect width='24' height='48' fill='%238f2d2a'/%3E%3Cg transform='translate(24 0) rotate(90)' fill='none' stroke='%23f3c75a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 23V12M24 13C24 3 10 2 10 10c0 6 8 6 8 1M24 13C24 3 38 2 38 10c0 6-8 6-8 1' /%3E%3Cpath d='M0 1l6 6-6 6M48 1l-6 6 6 6M0 17l5 4-5 4M48 17l-5 4 5 4'/%3E%3C/g%3E%3C/svg%3E") right top / 14px 28px repeat-y, #0d4347; border: 0; padding-right: 26px; color: #e6f3ef; }
+[data-theme="road"] .sidebar .brand, [data-theme="road"] .nav a { color: #e6f3ef; } [data-theme="road"] .sidebar .brand small { color: #a9cdc8; }
+[data-theme="road"] .nav a:hover { background: rgba(255, 255, 255, .09); }
+[data-theme="road"] .nav a.active { background: var(--gold); color: #33200a; }
+[data-theme="road"] .tg-link { background: transparent; color: #e6f3ef; border-color: rgba(255, 255, 255, .28); }
+[data-theme="road"] .brand-mark { background: var(--gold); color: #6b1f1d; font-family: Philosopher, serif; }
+[data-theme="road"] .page-head { position: relative; overflow: hidden; min-height: 148px; padding: 26px 30px 44px; border-radius: 18px; background: var(--orn) left bottom / 40px 20px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 130' preserveAspectRatio='xMaxYMax slice'%3E%3Ccircle cx='440' cy='36' r='20' fill='%23f3b93c'/%3E%3Cpath d='M60 130l90-52 46 22 82-68 60 52 52-30 70 48 60-26v54z' fill='%235fa9b0'/%3E%3Cpath d='M278 32l24 21-11-1-8 8-9-8-12 7-7-5z' fill='%23fff'/%3E%3Cpath d='M0 130c120-44 220-14 320-28s140-18 200-10v38z' fill='%23ecc06a'/%3E%3Cpath d='M96 130c140-22 260 0 424-22v22z' fill='%23dba545'/%3E%3Cg transform='translate(392 72) scale(.42)'%3E%3Cpath d='M4 70V36h92v34z' fill='%23fffaf0'/%3E%3Cpath d='M0 38C10 14 30 4 50 2c20 2 40 12 50 36z' fill='%23fffaf0'/%3E%3Cpath d='M0 36h100v9H0z' fill='%238f2d2a'/%3E%3Cpath d='M38 70V46h24v24z' fill='%230b726e'/%3E%3C/g%3E%3C/svg%3E") right bottom 20px / auto calc(100% - 20px) no-repeat, linear-gradient(90deg, #a6dfe0, #c9ecea); }
+[data-theme="road"] .page-head h1 { max-width: 62%; margin-bottom: 6px; } [data-theme="road"] .page-head p { max-width: 54%; color: #1d4a50; font-weight: 600; margin: 0; }
+[data-theme="road"] .card { border-radius: 16px; }
+[data-theme="road"] .btn { border-radius: 10px; } [data-theme="road"] .btn:not(.ghost):not(:disabled) { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2); }
+[data-theme="road"] .road-head .btn.ghost { background: rgba(255, 255, 255, .62); }
+[data-theme="road"] .st, [data-theme="road"] .front, [data-theme="road"] .breath { background: #0b726e; }
+[data-theme="road"] .card .bar > i { background: var(--gold); } [data-theme="road"] .gpa-big { background: none; color: var(--accent); }
+[data-theme="road"] .tabbar { border-top: 0; padding-top: 16px; background: var(--orn) top / 24px 12px repeat-x, var(--card); }
+[data-theme="road"] .tabbar a.active { color: var(--ox); }
+
+/* --- большой экран викторины --- */
+[data-theme="road"] body.stage { min-height: 100vh; background: #bfe6e6; }
+[data-theme="road"] body.stage .bg-deco { background: var(--orn) bottom / 48px 24px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 260L160 150l110 60 190-150 150 120 120-70 180 130 200-170 170 150 120-60 200 90v230H0z' fill='%238cc9cd'/%3E%3Cpath d='M460 60l52 42-22-3-15 15-18-16-26 14-12-12zM1110 70l46 40-20-3-14 14-16-14-24 10z' fill='%23fff'/%3E%3Cpath d='M0 290c260-70 460-10 760-30s520-50 840-20v180H0z' fill='%23f0cb80'/%3E%3Cpath d='M0 350c340-50 640 10 980-20s420-30 620-24v114H0z' fill='%23e3b052'/%3E%3C/svg%3E") bottom 24px center / 100% 46vh no-repeat; }
+[data-theme="road"] body.stage .app { padding-bottom: 60px; }
+[data-theme="road"] body.stage .lv-side .muted { color: #1d4a50; }
+[data-theme="road"] body.stage .lv-timer .bar { background: rgba(255, 255, 255, .7); }
+[data-theme="road"] body.stage .lv-timer .bar > i { background: var(--ox); }
+[data-theme="road"] .lv-qr { padding-bottom: 44px; background: var(--orn) bottom / 48px 24px repeat-x, #fff; overflow: hidden; }
+[data-theme="road"] .lv-bigcode { color: var(--ox); }
+[data-theme="road"] body.stage .lv > .btn.lv-cta.ghost { background: #fffefa; }
+[data-theme="road"] .p0 .st { background: var(--ox); } [data-theme="road"] .p2 .st { background: #9a5b12; }
+
+@media (max-width: 760px) {
+  h1 { font-size: 1.7rem; }
+  .road-head .btn { padding: 10px 14px; }
+  .road-head .row { gap: 8px; }
+  .lv-pack { flex-direction: column; justify-content: center; gap: 4px; text-align: center; font-size: .92rem; }
+  [data-theme="road"] .page-head { padding: 18px 18px 36px; background-size: 32px 16px, auto 74px, auto; background-position: left bottom, right -40px bottom 16px, 0 0; padding-bottom: 92px; }
+  [data-theme="road"] .page-head h1, [data-theme="road"] .page-head p { max-width: none; }
+  [data-theme="road"] body { padding-bottom: 88px; } [data-theme="road"] body.stage { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .road * { animation: none !important; } }

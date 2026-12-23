@@ -351,23 +351,8 @@ const uniOptions = (sel, withAll) => (withAll ? `<option value="all">${t("all_un
 const PAGES = {};
 
 PAGES.home = (el) => {
-  const into = P.steps % 50;
   el.innerHTML = `
-  <section class="hero">
-    <h1>${t("hi")}, ${esc(P.name || "студент")}! ${P.avatar}</h1>
-    <p>${t("hero_p")}</p>
-    <div class="row"><a class="btn" href="#/chat">🤖 ${t("ask_ai")}</a><a class="btn ghost" href="#/study">🎯 ${t("start_quiz")}</a></div>
-    <div class="level"><div class="row" style="justify-content:space-between"><b>⭐ ${t("level")} ${level()} · ${levelName()}</b><span class="small">${50 - into} 👣 ${t("to_next")}</span></div>
-    <div class="bar"><i style="width:${into * 2}%"></i></div></div>
-  </section>
-  <section style="margin-top:26px"><h2>${t("path_title")}</h2><p class="muted">${t("path_sub")}</p>
-    <div class="path">
-      <a href="#/freshman"><span class="em">🎓</span><b>${t("p1")}</b><small>${t("p1s")}</small></a>
-      <a href="#/chat"><span class="em">🤖</span><b>${t("p2")}</b><small>${t("p2s")}</small></a>
-      <a href="#/study"><span class="em">🎯</span><b>${t("p3")}</b><small>${t("p3s")}</small></a>
-      <a href="#/gpa"><span class="em">📊</span><b>${t("p4")}</b><small>${t("p4s")}</small></a>
-      <a href="#/career"><span class="em">💼</span><b>${t("p5")}</b><small>${t("p5s")}</small></a>
-    </div></section>
+  <section class="road" id="road"></section>
   <section id="home-pet" style="margin-top:26px"></section>
   <section class="grid g2" style="margin-top:16px">
     <div class="card daily" id="daily"><h2>❓ ${t("daily")}</h2><p class="muted">${t("loading")}</p></div>
@@ -380,6 +365,7 @@ PAGES.home = (el) => {
     <a class="card promo" href="#/battle"><span class="em">🏆</span><div><h3>${t("battle_title")}</h3><p class="muted small" style="margin:0">${t("battle_p")}</p></div></a>
     <a class="card promo" href="#/care"><span class="em">🌿</span><div><h3>${t("care_q")}</h3><p class="muted small" style="margin:0">${t("care_p")}</p></div></a>
   </section>`;
+  roadScene($("#road"));
   homePet($("#home-pet"));
   loadDaily($("#daily"));
   api("/api/stats").then((s) => {
@@ -1079,7 +1065,7 @@ PAGES.about = (el) => {
     ["Бірге ойнау", "Жоқ", "QR-код арқылы тірі викторина, сессия симуляторы, барыс"],
     ["Қолдау", "Жоқ", "Жылы сөздердің анонимді қабырғасы, ЖИ тексереді"],
     ["Тіл", "Көбіне бір тіл", "Қазақша / орысша + RU·ҚАЗ·EN сөздік"],
-    ["Безендіру", "Бірдей", "7 тақырып, аватарлар, түстер — өзіңе ыңғайла"],
+    ["Безендіру", "Бірдей", "8 тақырып, аватарлар, түстер — өзіңе ыңғайла"],
   ] : [
     ["Зачем", "Оценки, расписание, приказы — хранит данные", "Помогает учиться, сдать сессию и построить карьеру"],
     ["Для кого", "Студенты одного вуза", "Студенты всех вузов Казахстана"],
@@ -1091,7 +1077,7 @@ PAGES.about = (el) => {
     ["Общение и игры", "Нет", "Живая викторина по QR-коду, симулятор сессии, питомец-барс"],
     ["Поддержка", "Нет", "Анонимная стена добрых слов с проверкой ИИ"],
     ["Язык", "Обычно один язык", "Қазақша / русский + словарь RU·ҚАЗ·EN"],
-    ["Оформление", "Одинаковое для всех", "7 тем, аватары, цвета — настрой под себя"],
+    ["Оформление", "Одинаковое для всех", "8 тем, аватары, цвета — настрой под себя"],
   ];
   el.innerHTML = `
   <div class="page-head"><h1>ℹ️ ${t("about_title")}</h1>

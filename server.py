@@ -812,7 +812,7 @@ def build_app() -> web.Application:
         return handler
 
     r.add_get("/", index)
-    for fname in ("app.css", "app.js", "fun.css", "fun.js"):  # отдаём только эти файлы, а не всю папку
+    for fname in ("app.css", "app.js", "fun.css", "fun.js", "dala.css", "dala.js"):  # отдаём только эти файлы, а не всю папку
         r.add_get(f"/static/{fname}", static(fname))
     return app
 
