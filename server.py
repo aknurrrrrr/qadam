@@ -11,12 +11,14 @@ import json
 import logging
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
 from aiohttp import web
 
 import bot as B  # Telegram-бот, общий ИИ-клиент, база знаний КазГАСА и хранилища
+import fun  # живая викторина и стена поддержки
 
 SITE = B.BASE / "site"
 KB_KZ = (B.BASE / "kb_kz.md").read_text(encoding="utf-8")
@@ -789,6 +791,8 @@ def build_app() -> web.Application:
     r.add_get("/api/duel/{code:[0-9A-Fa-f]{6}}", api_duel_get)
     r.add_post("/api/duel/{code:[0-9A-Fa-f]{6}}/result", api_duel_result)
 
+    fun.setup(app, sys.modules[__name__])
+
     async def health(request):
         return web.Response(text="ok")
 
@@ -808,7 +812,7 @@ def build_app() -> web.Application:
         return handler
 
     r.add_get("/", index)
-    for fname in ("app.css", "app.js"):  # отдаём только эти файлы, а не всю папку
+    for fname in ("app.css", "app.js", "fun.css", "fun.js"):  # отдаём только эти файлы, а не всю папку
         r.add_get(f"/static/{fname}", static(fname))
     return app
 

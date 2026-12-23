@@ -368,14 +368,19 @@ PAGES.home = (el) => {
       <a href="#/gpa"><span class="em">📊</span><b>${t("p4")}</b><small>${t("p4s")}</small></a>
       <a href="#/career"><span class="em">💼</span><b>${t("p5")}</b><small>${t("p5s")}</small></a>
     </div></section>
-  <section class="grid g2" style="margin-top:26px">
+  <section id="home-pet" style="margin-top:26px"></section>
+  <section class="grid g2" style="margin-top:16px">
     <div class="card daily" id="daily"><h2>❓ ${t("daily")}</h2><p class="muted">${t("loading")}</p></div>
     <div class="card"><h2>📈 ${t("live")}</h2><div class="grid g2" id="stats" style="margin-top:12px"></div></div>
   </section>
   <section class="grid g2" style="margin-top:16px">
+    <a class="card promo" href="#/live"><span class="em">📱</span><div><h3>${t("lv_title")}</h3><p class="muted small" style="margin:0">${t("lv_p")}</p></div></a>
+    <a class="card promo" href="#/sim"><span class="em">🎮</span><div><h3>${t("sm_title")}</h3><p class="muted small" style="margin:0">${t("sm_p")}</p></div></a>
+    <a class="card promo" href="#/wall"><span class="em">💌</span><div><h3>${t("wl_title")}</h3><p class="muted small" style="margin:0">${t("wl_p")}</p></div></a>
     <a class="card promo" href="#/battle"><span class="em">🏆</span><div><h3>${t("battle_title")}</h3><p class="muted small" style="margin:0">${t("battle_p")}</p></div></a>
     <a class="card promo" href="#/care"><span class="em">🌿</span><div><h3>${t("care_q")}</h3><p class="muted small" style="margin:0">${t("care_p")}</p></div></a>
   </section>`;
+  homePet($("#home-pet"));
   loadDaily($("#daily"));
   api("/api/stats").then((s) => {
     $("#stats").innerHTML = [[s.questions, t("st_q")], [s.users, t("st_u")], [s.useful + "%", t("st_good")], [s.quizzes, t("st_quiz")]]
@@ -1071,6 +1076,8 @@ PAGES.about = (el) => {
     ["Мансап", "Жоқ", "ЖИ-түйіндеме және сынақ сұхбат"],
     ["Мотивация", "Жоқ", "Қадамдар, деңгейлер, белгілер, ЖОО шайқасы"],
     ["Көңіл-күй", "Жоқ", "Антистресс: көңіл-күй, ЖИ-кеңес, тыныс жаттығуы"],
+    ["Бірге ойнау", "Жоқ", "QR-код арқылы тірі викторина, сессия симуляторы, барыс"],
+    ["Қолдау", "Жоқ", "Жылы сөздердің анонимді қабырғасы, ЖИ тексереді"],
     ["Тіл", "Көбіне бір тіл", "Қазақша / орысша + RU·ҚАЗ·EN сөздік"],
     ["Безендіру", "Бірдей", "7 тақырып, аватарлар, түстер — өзіңе ыңғайла"],
   ] : [
@@ -1081,6 +1088,8 @@ PAGES.about = (el) => {
     ["Карьера", "Нет", "ИИ-резюме и пробное собеседование"],
     ["Мотивация", "Нет", "Шаги, уровни, значки, битва вузов"],
     ["Самочувствие", "Нет", "Антистресс: настроение, совет ИИ, дыхание"],
+    ["Общение и игры", "Нет", "Живая викторина по QR-коду, симулятор сессии, питомец-барс"],
+    ["Поддержка", "Нет", "Анонимная стена добрых слов с проверкой ИИ"],
     ["Язык", "Обычно один язык", "Қазақша / русский + словарь RU·ҚАЗ·EN"],
     ["Оформление", "Одинаковое для всех", "7 тем, аватары, цвета — настрой под себя"],
   ];
@@ -1121,7 +1130,7 @@ PAGES.about = (el) => {
 function onboarding() {
   const m = $("#modal"); m.hidden = false;
   m.innerHTML = `<form class="card modal stack" id="onb"><h2>${t("onb_title")}</h2><p class="muted">${t("onb_p")}</p>
-    <label class="field"><span>${t("your_name")}</span><input class="input" id="o-name" required maxlength="30" autocomplete="given-name"></label>
+    <label class="field"><span>${t("your_name")}</span><input class="input" id="o-name" value="${esc(P.name)}" required maxlength="30" autocomplete="given-name"></label>
     <label class="field"><span>${t("your_uni")}</span><select class="select" id="o-uni" required><option value="">${t("choose")}</option>${uniOptions("")}</select></label>
     <div class="seg" id="o-lang"><button type="button" data-v="ru" class="${P.lang === "ru" ? "on" : ""}">Русский</button><button type="button" data-v="kz" class="${P.lang === "kz" ? "on" : ""}">Қазақша</button></div>
     <button class="btn" style="width:100%">${t("go")} 👣</button></form>`;
@@ -1146,9 +1155,10 @@ function render() {
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 $("#lang-btn").onclick = () => setLang(P.lang === "kz" ? "ru" : "kz");
 
-(async function init() {
+// ждём fun.js: он добавляет викторину, симулятор, стену и барса
+document.addEventListener("DOMContentLoaded", async function init() {
   applyLook();
   try { META = await api("/api/meta"); } catch {}
   render();
-  if (!P.onboarded) onboarding(); else syncScore();
-})();
+  if (!P.onboarded) { if (!isLiveJoin()) onboarding(); } else syncScore();
+});
